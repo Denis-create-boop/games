@@ -1,8 +1,24 @@
+<div align="center">
+
 # 🎮 ARCADE — коллекция браузерных игр
 
-**Три игры. Один портал. Выбирай и играй.**
+### Три игры. Один портал. Выбирай и играй.
 
-ARCADE — игровой веб-портал на Python и Flask, объединяющий классические аркадные игры и трёхмерные шахматы. Все игры запускаются прямо в браузере, в том числе в GitHub Codespaces.
+[![Открыть ARCADE](https://img.shields.io/badge/Открыть-ARCADE-B7F46B?style=for-the-badge&logo=github&logoColor=black)](https://denis-create-boop.github.io/games/?v=873168b)
+
+[**Играть онлайн**](https://denis-create-boop.github.io/games/?v=873168b) · [**Быстрый старт**](#-быстрый-старт) · [**Портфолио автора**](https://portfolio-drab-two-77ju61s0t2.vercel.app/)
+
+</div>
+
+<p align="center">
+  <img src="static/covers/dino.webp" width="31%" alt="Dino Adventure">
+  <img src="static/covers/tetris.webp" width="31%" alt="Tetris">
+  <img src="static/covers/chess.webp" width="31%" alt="Chess 3D">
+</p>
+
+---
+
+ARCADE — игровой веб-портал на Python и Flask, объединяющий классические аркадные игры и трёхмерные шахматы. Все игры запускаются прямо в браузере — без установки, регистрации и отдельного приложения. Интерфейс рассчитан на настольные и мобильные устройства.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
@@ -64,9 +80,11 @@ ARCADE — игровой веб-портал на Python и Flask, объеди
 | Доска | Орех и клён / мрамор / изумруд / космос |
 | Фигуры | Классика / серебро и золото / нефрит / неон |
 
-Поддерживаются подсветка допустимых ходов, история партии, отмена ходов, разворот доски, переключение камеры и превращение пешки. Правила проверяет библиотека python-chess. Компьютер использует собственный алгоритм поиска ходов с ограниченной глубиной, не Stockfish.
+Поддерживаются подсветка допустимых ходов, история партии, отмена ходов, разворот доски, переключение камеры и превращение пешки. При запуске Flask правила проверяет python-chess, а в публичной версии GitHub Pages — chess.js. Компьютер использует собственный ограниченный по глубине поиск ходов, не Stockfish.
 
 ## 🚀 Быстрый старт
+
+Откройте [публичную коллекцию](https://denis-create-boop.github.io/games/?v=873168b) и выберите игру. Установка не нужна, возврат к портфолио доступен в меню и на игровых страницах.
 
 ### GitHub Codespaces
 
@@ -82,6 +100,8 @@ python app.py
 Откройте порт **5000** через **Open in Browser**. На главной странице выберите игру.
 
 ### Локальный запуск
+
+Для разработки: Python 3.12 (версия CI), pip. По желанию создайте виртуальное окружение перед установкой зависимостей.
 
 ```bash
 git clone https://github.com/Denis-create-boop/games.git
@@ -109,7 +129,12 @@ games/
 │   ├── dino.js            # Dino Adventure
 │   ├── tetris.js          # Tetris
 │   ├── chess.js           # 3D-доска и взаимодействие
-│   └── chess.css          # Оформление шахмат
+│   ├── chess.css          # Оформление шахмат
+│   ├── chess_browser.js   # Правила и компьютерный соперник в Pages
+│   ├── covers/            # Обложки игр
+│   └── dino-art/          # Графика Dino
+├── scripts/build_pages.py # Статическая сборка для Pages
+├── .github/workflows/     # Сборка и публикация демо
 ├── Dino/                  # Исходная Pygame-игра и спрайты
 ├── tetris/                # Исходная Pygame-игра
 └── README.md
@@ -122,14 +147,14 @@ games/
 | Python / Flask | Веб-сервер и маршрутизация |
 | JavaScript / Canvas | Браузерные аркады |
 | Three.js / WebGL | Трёхмерные шахматы |
-| python-chess | Проверка правил и допустимых ходов |
+| python-chess / chess.js | Проверка шахматных правил в Flask / Pages соответственно |
 | HTML / CSS | Интерфейс и адаптивная вёрстка |
 | LocalStorage | Личные рекорды Dino и Tetris |
 
 ## ℹ️ Особенности запуска
 
 - Для браузерных игр Pygame устанавливать не требуется.
-- Для объёмных шахмат необходимы WebGL и доступ к CDN Three.js. При недоступности 3D предусмотрена резервная 2D-доска.
+- Для объёмных шахмат необходим WebGL. Версия Pages включает Three.js и chess.js в статическую сборку; при недоступности 3D предусмотрена резервная 2D-доска.
 - Рекорды аркад хранятся в текущем браузере, общей сетевой таблицы лидеров нет.
 - Шахматы для двух игроков работают на одном устройстве; сетевой мультиплеер не реализован.
 - Оригинальные Python-версии Dino и Tetris сохранены отдельно. Браузерные версии имеют расширенную механику.
@@ -140,6 +165,12 @@ games/
 **ARCADE.** · Play. Improve. Repeat.
 
 
-## GitHub Pages
+## 🌐 Публикация и проверка
 
-[Играть в браузере](https://denis-create-boop.github.io/games/). Actions → Publish ARCADE → Run workflow. В версии Pages шахматные правила и компьютерный соперник работают локально на chess.js; исходный Flask API сохранён. При необходимости включите Settings → Pages → GitHub Actions.
+[**Играть в браузере**](https://denis-create-boop.github.io/games/?v=873168b) — статическая версия на GitHub Pages.
+
+Сборка запускается автоматически при push в main или вручную: Actions → Publish ARCADE → Run workflow. При необходимости включите Settings → Pages → GitHub Actions.
+
+Workflow создаёт четыре HTML-страницы (меню и три игры) и проверяет наличие страниц и JavaScript-библиотек. [Успешная сборка и публикация](https://github.com/Denis-create-boop/games/actions/runs/52152342477) подтверждены; после публикации все четыре страницы ответили HTTP 200 и содержали ссылку на портфолио. Это проверка сборки и навигации, а не исчерпывающий тест всех игровых сценариев.
+
+[← Вернуться в портфолио](https://portfolio-drab-two-77ju61s0t2.vercel.app/)
