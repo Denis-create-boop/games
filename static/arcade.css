@@ -23,3 +23,6 @@
 .tetris-page .instructions{flex:none;font-size:11px;line-height:1.3;margin:0}
 @media(max-width:650px){.tetris-page main{padding:6px}.tetris-page .gamepanel{padding:7px;gap:5px}.tetris-page .tetriswrap{gap:6px}.tetris-page .nextbox{width:20%;flex-basis:20%;font-size:10px}.tetris-page .nextbox button{font-size:10px;padding:5px 2px}.tetris-page .tetriswrap>#game{max-width:54%;max-height:100%;height:auto;width:auto;min-height:0}.tetris-page .controls button{font-size:12px;padding:5px 8px}.tetris-hint{display:none}}
 @media(max-height:480px){.tetris-page header,.tetris-page .instructions{display:none}.tetris-page .gamehead h1{font-size:20px}.tetris-page .gamehead{margin:2px 0}.tetris-page .nextbox canvas{max-width:65px}.tetris-page .nextbox{width:80px;flex-basis:80px}.tetris-page .tetriswrap>#game{height:100%;width:auto}}
+
+/* Game cover art; gameplay and controls unchanged. */
+.card .art{overflow:hidden}.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}.card:hover .art img{transform:scale(1.045)}@media(prefers-reduced-motion:reduce){.card .art img{transition:none}.card:hover .art img{transform:none}}
