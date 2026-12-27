@@ -23,9 +23,22 @@ if(a==='drop'){let n=0;while(valid(p,p.x,p.y+1)){p.y++;n++}score+=2*n;lock()}
 if(a==='rotate'){let s=p.shape[0].map((_,i)=>p.shape.map(r=>r[i]).reverse());outer:for(let dy of [0,-1,-2])for(let dx of [0,-1,1,-2,2])if(valid(p,p.x+dx,p.y+dy,s)){p.x+=dx;p.y+=dy;p.shape=s;break outer}}
 if(a==='hold'&&!used){let previous=held;held=p.id;if(previous===null){p=next;next=piece()}else p=make(previous);used=true;elapsed=0;if(!valid(p)){phase='over';pauseButton.textContent='Снова';save()}}
 draw()}
-function cell(g,x,y,col,size=30,ghost=false){if(ghost){g.strokeStyle=col;g.lineWidth=2;g.strokeRect(x*size+4,y*size+4,size-8,size-8);return}g.fillStyle=col;g.fillRect(x*size+1,y*size+1,size-2,size-2);g.fillStyle='#ffffff38';g.fillRect(x*size+3,y*size+3,size-6,5);g.fillStyle='#00000025';g.fillRect(x*size+3,(y+1)*size-7,size-6,4)}
-function preview(g,fig){g.fillStyle='#101622';g.fillRect(0,0,120,120);if(!fig)return;let s=24,ox=(120/s-fig.shape[0].length)/2,oy=(120/s-fig.shape.length)/2;fig.shape.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(g,ox+x,oy+y,fig.color,s)}))}
-function draw(){ctx.fillStyle='#101622';ctx.fillRect(0,0,300,600);ctx.strokeStyle='#202b3e';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=10;x++){ctx.moveTo(x*30,0);ctx.lineTo(x*30,600)}for(let y=0;y<=20;y++){ctx.moveTo(0,y*30);ctx.lineTo(300,y*30)}ctx.stroke();board.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(ctx,x,y,v)}));if(phase!=='over'){let gy=p.y;while(valid(p,p.x,gy+1))gy++;p.shape.forEach((r,y)=>r.forEach((v,x)=>{if(v){if(gy!==p.y)cell(ctx,p.x+x,gy+y,p.color,30,true);cell(ctx,p.x+x,p.y+y,p.color)}}))}
+function cell(g,x,y,col,size=30,ghost=false){
+ const l=x*size+1,t=y*size+1,r=l+size-2,b=t+size-2,edge=Math.max(3,Math.round(size*.17));
+ if(ghost){g.save();g.globalAlpha=.72;g.strokeStyle=col;g.lineWidth=1.8;g.strokeRect(l+3,t+3,size-8,size-8);g.restore();return}
+ g.save();g.shadowColor=col;g.shadowBlur=5;
+ g.fillStyle=col;g.fillRect(l,t,r-l,b-t);g.shadowBlur=0;
+ const grad=g.createLinearGradient(l,t,r,b);grad.addColorStop(0,'#ffffff77');grad.addColorStop(.48,'#ffffff00');grad.addColorStop(1,'#00000066');g.fillStyle=grad;g.fillRect(l,t,r-l,b-t);
+ function facet(points,color){g.fillStyle=color;g.beginPath();points.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.fill()}
+ facet([[l,t],[r,t],[r-edge,t+edge],[l+edge,t+edge]],'#ffffff75');
+ facet([[l,t],[l+edge,t+edge],[l+edge,b-edge],[l,b]],'#ffffff35');
+ facet([[r,t],[r,b],[r-edge,b-edge],[r-edge,t+edge]],'#00000058');
+ facet([[l,b],[r,b],[r-edge,b-edge],[l+edge,b-edge]],'#00000075');
+ g.strokeStyle='#ffffff54';g.lineWidth=1;g.strokeRect(l+.5,t+.5,r-l-1,b-t-1);
+ g.restore()
+}
+function preview(g,fig){const pg=g.createLinearGradient(0,0,120,120);pg.addColorStop(0,'#0c1027');pg.addColorStop(1,'#181e42');g.fillStyle=pg;g.fillRect(0,0,120,120);if(!fig)return;let s=24,ox=(120/s-fig.shape[0].length)/2,oy=(120/s-fig.shape.length)/2;fig.shape.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(g,ox+x,oy+y,fig.color,s)}))}
+function draw(){const boardGlow=ctx.createRadialGradient(150,160,20,150,300,340);boardGlow.addColorStop(0,'#19234d');boardGlow.addColorStop(1,'#080d21');ctx.fillStyle=boardGlow;ctx.fillRect(0,0,300,600);ctx.strokeStyle='#7584b51c';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=10;x++){ctx.moveTo(x*30,0);ctx.lineTo(x*30,600)}for(let y=0;y<=20;y++){ctx.moveTo(0,y*30);ctx.lineTo(300,y*30)}ctx.stroke();board.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(ctx,x,y,v)}));if(phase!=='over'){let gy=p.y;while(valid(p,p.x,gy+1))gy++;p.shape.forEach((r,y)=>r.forEach((v,x)=>{if(v){if(gy!==p.y)cell(ctx,p.x+x,gy+y,p.color,30,true);cell(ctx,p.x+x,p.y+y,p.color)}}))}
 if(flash>0){ctx.fillStyle='rgba(183,244,107,'+(flash/180*.13)+')';ctx.fillRect(0,0,300,600)}
 if(phase!=='running'){ctx.fillStyle='#101622ba';ctx.fillRect(0,0,300,600);ctx.textAlign='center';ctx.fillStyle='#edf2ff';ctx.font='bold 25px system-ui';ctx.fillText(phase==='over'?'Игра окончена':phase==='paused'?'Пауза':'TETRIS',150,275);ctx.font='15px system-ui';ctx.fillText(phase==='over'?'Пробел — снова':phase==='paused'?'Пробел — продолжить':'Пробел — старт',150,310)}
 preview(ng,next);preview(hg,held===null?null:make(held));document.querySelector('#holdbox').classList.toggle('used',used);

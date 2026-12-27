@@ -25,6 +25,9 @@ jobs:
           mkdir -p site/static/vendor
           curl -fL --retry 3 https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js -o site/static/vendor/chess.js
           curl -fL --retry 3 https://cdn.jsdelivr.net/npm/chess.js@1.4.0/LICENSE -o site/static/vendor/chess.LICENSE
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js -o site/static/vendor/three.module.min.js
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.1/LICENSE -o site/static/vendor/three.LICENSE
+          test -s site/static/vendor/three.module.min.js
           test -s site/static/vendor/chess.js
           for game in dino tetris chess; do test -s "site/play/$game/index.html"; done
       - uses: actions/configure-pages@v5
